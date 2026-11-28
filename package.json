@@ -1,0 +1,14 @@
+{
+  "name": "alleds-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Public, read-only MCP (Model Context Protocol) server for Alleds' guides on Google reviews, customer feedback and multi-outlet F&B operations.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8799",
+    "deploy": "wrangler deploy --env production",
+    "migrate:local": "wrangler d1 migrations apply alleds-mcp-local --local"
+  },
+  "devDependencies": { "wrangler": "4.168.0" }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "alleds-mcp-local",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "alleds-mcp-local", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  "vars": { "SITE": "https://alleds.com", "MCP_BASE": "http://localhost:8799" },
+  // ADMIN_TOKEN: `wrangler secret put ADMIN_TOKEN --env production` (local: .dev.vars)
+
+  "env": {
+    "production": {
+      "name": "alleds-mcp",
+      // Custom domain creates the mcp.alleds.com DNS record on deploy: needs the user's OK.
+      "routes": [{ "pattern": "mcp.alleds.com", "custom_domain": true }],
+      "d1_databases": [
+        { "binding": "DB", "database_name": "alleds-mcp-content", "database_id": "db63c6a7-03da-4eab-bbc7-cf9c0a241e28", "migrations_dir": "migrations" }
+      ],
+      "vars": { "SITE": "https://alleds.com", "MCP_BASE": "https://mcp.alleds.com" }
+    }
+  }
+}
